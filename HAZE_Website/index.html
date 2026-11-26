@@ -86,7 +86,10 @@ select{font:inherit;font-size:12px;border:1px solid var(--line);padding:8px 10px
 .card .ph{position:relative;aspect-ratio:3/4;background:var(--sand);overflow:hidden;cursor:pointer}
 .card .ph svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease,transform .8s ease}
 .pic{position:relative;width:100%;height:100%}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--sand)}
+.pic img.z2{transform:scale(1.18)}
+.pic img.z3{transform:scale(1.55);transform-origin:50% 55%}
+.card .ph .main img{transition:transform .8s ease}
 .card .ph .main,.card .ph .alt{position:absolute;inset:0;transition:opacity .45s ease}
 .card .ph .alt{opacity:0}
 .card .ph:hover .alt{opacity:1}
@@ -127,7 +130,8 @@ select{font:inherit;font-size:12px;border:1px solid var(--line);padding:8px 10px
 .duo .tile{position:relative;aspect-ratio:4/3;background:var(--stone);overflow:hidden;cursor:pointer}
 .duo .tile svg{width:100%;height:100%}
 .edit-art{overflow:hidden}
-.duo .cap{position:absolute;left:28px;bottom:26px}
+.duo .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%);pointer-events:none}
+.duo .cap{position:absolute;left:28px;bottom:26px;color:#fff;z-index:2}
 .duo .cap h3{font-size:26px;font-weight:700}
 .duo .cap span{font-size:13px;text-decoration:underline;text-underline-offset:4px}
 
@@ -447,7 +451,10 @@ function art(type,tone,bg,alt){
 }
 function shade(hex){return hex==="#f3efe8"?"#ebe5db":hex==="#e9e4db"?"#e0d9cd":"#ece8e1"}
 
-function pic(file,svg,cls){return `<div class="pic ${cls||''}">${svg}<img src="images/${file}" alt="" loading="lazy" onerror="this.remove()"></div>`}
+function pic(file,svg,cls){
+  const m=file.match(/^(.*)-([23])\.jpg$/);
+  const fb=m?`if(!this.dataset.f){this.dataset.f=1;this.classList.add('z${m[2]}');this.src='images/${m[1]}.jpg'}else this.remove()`:"this.remove()";
+  return `<div class="pic ${cls||''}">${svg}<img src="images/${file}" alt="" loading="lazy" onerror="${fb}"></div>`}
 /* ---------- catalogue ---------- */
 const P=[
  {id:1,n:"Cuban Link Chain 6mm",c:"Necklaces",t:"cuban",tone:"gold",p:159,tag:"Bestseller",d:1},
